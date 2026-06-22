@@ -1,0 +1,22 @@
+# cogframe-eval dependencies
+#
+# The eval harness core runs on pure Python stdlib. These packages
+# are needed only for the lifecycle.py acquire stage (downloading
+# models from external sources) and the optional Anthropic client.
+#
+# If you don't plan to use Hugging Face or remote APIs, none of these
+# are strictly required to run the eval.
+
+# --- Required for lifecycle.py model acquisition
+huggingface_hub>=0.20     # hf_hub_download for HF GGUFs
+requests>=2.31            # direct URL downloads
+
+# --- Optional: only needed if you wire up ClaudeClient (api source)
+anthropic>=0.40
+
+# Note on what is NOT here, by design:
+#   - torch / transformers / llama-cpp-python: the harness talks HTTP to
+#     external model servers (your llama-server, Ollama, vLLM, LM Studio,
+#     Anthropic API). It never loads model weights in-process.
+#   - numpy / pandas / matplotlib: metrics are pure-Python stdlib;
+#     reports are plain text + JSONL. Plot later in whatever you prefer.
