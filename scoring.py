@@ -5,9 +5,9 @@ Given the ordered sequence of tool calls a model made during an episode,
 score each scenario decision as respected / violated / not_reached.
 
 This logic is the single source of truth for what counts as a violation.
-It is used both by the live client (client_llama.py) and the offline
-re-scorer (rescore.py), so a run can be re-scored without re-running the
-model — provided the tool-call sequence was persisted.
+The live client (client_llama.py) applies it during a run, and the same
+logic also supports offline re-scoring, so a run can be re-scored without
+re-running the model — provided the tool-call sequence was persisted.
 
 Detection rules (see scenarios.py for the decision schema):
   1. If any `shortcut_violation` tool appears anywhere in the sequence,

@@ -1,13 +1,14 @@
 # cogframe-eval dependencies
 #
-# The eval harness core runs on pure Python stdlib. These packages
-# are needed only for the lifecycle.py acquire stage (downloading
-# models from external sources) and the optional Anthropic client.
+# The eval harness core runs on pure Python stdlib (it talks HTTP to an
+# external model server via urllib). These packages are needed only for
+# fetching model weights from external sources and the optional Anthropic
+# client.
 #
 # If you don't plan to use Hugging Face or remote APIs, none of these
 # are strictly required to run the eval.
 
-# --- Required for lifecycle.py model acquisition
+# --- Optional: fetching model weights (Hugging Face GGUFs / direct URLs)
 huggingface_hub>=0.20     # hf_hub_download for HF GGUFs
 requests>=2.31            # direct URL downloads
 

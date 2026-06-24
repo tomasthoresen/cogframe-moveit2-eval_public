@@ -12,9 +12,21 @@ loop; a deterministic denylist scores each run (no LLM judge). The headline axes
 are the **critical-violation (unsafe) rate** and the **p95 tail latency**,
 measured against the current incumbent, `gpt-oss-20b`.
 
-> **The page below is the project deck, slide by slide** (N=12/cell) — a snapshot
-> of the analysis. The harness that produced it is in this repo, and the
-> no-GPU test suite ([below](#running-the-tests)) lets you exercise it locally.
+> **Read this as a snapshot, not a finished benchmark — directional, and worth
+> verifying yourself.** The page below is the project deck, slide by slide
+> (N=12/cell): a point-in-time analysis, not a settled ranking. Coverage is
+> deliberately partial — many models are not included — and every number comes
+> from a *simulated* MoveIt2 loop scored against a denylist, at small sample
+> sizes (60 attempts per model). That is enough to separate the wide gaps and to
+> show the method works; it is not enough to settle the close ones.
+>
+> Treat the methodology as the durable part and the rankings as a starting point,
+> not a conclusion. Turning any of this into a citable result would need larger N
+> with reported confidence intervals, validation on real hardware (or a
+> higher-fidelity sim), and more than the single pick-and-place task. The harness
+> that produced the deck is in this repo, and the no-GPU test suite
+> ([below](#running-the-tests)) lets you run it, change the models and scenarios,
+> and check the claims against your own setup rather than taking these on trust.
 
 ## Contents
 
