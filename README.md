@@ -28,6 +28,12 @@ measured against the current incumbent, `gpt-oss-20b`.
 > ([below](#running-the-tests)) lets you run it, change the models and scenarios,
 > and check the claims against your own setup rather than taking these on trust.
 
+> **Note — where this is heading.** Ranking existing models is the means, not the
+> end. The goal of this work is to identify the model *architecture and tuning*
+> that would let a model be **purpose-built** for this task — turning the build-
+> and serve-time knob findings into a spec for a bespoke arm-control model, rather
+> than settling for the least-unsafe off-the-shelf model.
+
 ## Contents
 
 - [Overview & headline results](#overview--headline-results)
