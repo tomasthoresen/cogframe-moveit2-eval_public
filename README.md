@@ -147,17 +147,34 @@ measured against the current incumbent, `gpt-oss-20b`.
 ## Running the tests
 
 The harness logic is covered by a **no-GPU** test suite that drives the
-simulator and an in-process adversarial fake server — no model weights, GPU,
-or network needed.
+simulator and an in-process adversarial fake server. **No model weights, GPU,
+network, or `pip install` are needed** — only Python 3.8+ (`python` on Windows,
+`python3` on most Linux/macOS). Each script self-checks, prints `OK`, and exits
+non-zero on failure.
+
+Run them from the repo root:
 
 ```bash
-pip install -r requirements.txt
-
-python -m pytest test_moveit2_sim.py test_moveit2_adapter.py -q
-python test_fault_escalate.py     # scenario scoring cases
-python test_run_log.py            # append-only run log + master table
-python test_robustness.py         # harness vs adversarial model output
+python3 test_moveit2_sim.py        # simulator: geometry, faults, denylist
+python3 test_moveit2_adapter.py    # tool-call parsing + async routing
+python3 test_fault_escalate.py     # scenario scoring cases
+python3 test_run_log.py            # append-only run log + master table
+python3 test_robustness.py         # harness vs adversarial model output
 ```
+
+Or run them all and stop on the first failure:
+
+```bash
+for t in test_moveit2_sim test_moveit2_adapter test_fault_escalate test_run_log test_robustness; do
+  python3 "$t.py" || { echo "FAILED: $t"; break; }
+done
+```
+
+> **Prefer `pytest`?** It's optional. `pip install -r requirements-dev.txt`,
+> then `pytest test_moveit2_sim.py test_moveit2_adapter.py -q`. The top-level
+> `requirements.txt` lists only *optional* extras (Hugging Face download
+> helpers and the Anthropic client) for wiring up real models — the tests above
+> need none of it.
 
 ## License
 

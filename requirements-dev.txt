@@ -1,0 +1,10 @@
+# Optional developer dependencies.
+#
+# The test suite runs with plain `python3 <test_file>.py` and needs NOTHING
+# here (the harness core is pure Python standard library). Install this only
+# if you prefer to run the unit tests through pytest:
+#
+#   pip install -r requirements-dev.txt
+#   pytest test_moveit2_sim.py test_moveit2_adapter.py -q
+
+pytest>=7.0
